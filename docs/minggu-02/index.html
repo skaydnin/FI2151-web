@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Minggu 2: Dasar JavaScript</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.6; }
+    pre { background: #f3f4f6; padding: 16px; border-radius: 8px; }
+  </style>
+</head>
+<body>
+  <p><a href="../">← Kembali</a></p>
+  <h1>Dasar JavaScript</h1>
+  <p>Menghitung kuadrat bilangan dengan loop dan fungsi.</p>
+  <label>Hitung sampai n = <input id="n" type="number" value="5" min="1" max="100"></label>
+  <button id="run">Jalankan</button>
+  <pre id="output"></pre>
+
+  <script>
+    function kuadrat(x) {
+      return x * x;
+    }
+
+    function jalankan() {
+      const n = Number(document.getElementById("n").value);
+      const output = document.getElementById("output");
+      if (!Number.isInteger(n) || n < 1 || n > 100) {
+        output.textContent = "Masukkan bilangan bulat 1 sampai 100.";
+        return;
+      }
+      let teks = "";
+      for (let i = 1; i <= n; i++) {
+        teks += i + " kuadrat = " + kuadrat(i) + "\n";
+      }
+      output.textContent = teks;
+    }
+
+    document.getElementById("run").addEventListener("click", jalankan);
+    jalankan();
+  </script>
+</body>
+</html>
