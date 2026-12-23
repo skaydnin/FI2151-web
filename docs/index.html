@@ -3,18 +3,66 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>PGDA</title>
+  <title>Minggu 3: Pseudo CLI</title>
   <style>
+    /* Warna yang dipakai oleh konsol endap.js */
+    :root { --bg: #ffffff; --fg: #222222; --muted-border: #dddddd; }
     body { font-family: system-ui, sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.6; }
+    label { display: inline-block; margin: 0 16px 12px 0; }
+    input { width: 80px; }
+    #konsol { margin-top: 12px; }
   </style>
 </head>
 <body>
-  <h1>Pemodelan dan Analisis Data</h1>
-  <p>Nindya Safitri, FI2151</p>
-  <h2>Proyek</h2>
-  <ul>
-  <li><a href="minggu-01/">Minggu 1: Akun OSF dan Medium</a></li>
-  <li><a href="minggu-02/">Minggu 2: Dasar JavaScript</a></li>
-  </ul>
+  <p><a href="../">← Kembali</a></p>
+  <h1>Pseudo CLI: tabel gerak jatuh bebas</h1>
+  <p>Ketinggian benda yang dijatuhkan tanpa kecepatan awal dan tanpa hambatan udara:
+     h(t) = h₀ − ½gt², dengan g = 9,8 m/s².</p>
+
+  <label>h₀ (m) <input id="h0" type="number" value="20" min="1" max="1000"></label>
+  <label>Δt (s) <input id="dt" type="number" value="0.5" min="0.1" max="5" step="0.1"></label>
+  <button id="run">Jalankan</button>
+  <button id="clear">Bersihkan</button>
+
+  <div id="konsol"></div>
+
+  <p>Library konsol: <a href="https://github.com/dudung/endap.js">endap.js</a> oleh Sparisoma Viridi (lisensi MIT).</p>
+
+  <script type="module">
+    import { Console as CLI } from "../libs/endap/0.0.5/endap.min.js";
+
+    const g = 9.8;
+    const konsol = CLI.create("260px");
+    konsol.setTitle("jatuh-bebas");
+    document.getElementById("konsol").append(konsol.el);
+
+    function ketinggian(h0, t) {
+      return h0 - 0.5 * g * t * t;
+    }
+
+    function jalankan() {
+      const h0 = Number(document.getElementById("h0").value);
+      const dt = Number(document.getElementById("dt").value);
+      konsol.clear();
+
+      if (!(h0 >= 1 && h0 <= 1000) || !(dt >= 0.1 && dt <= 5)) {
+        konsol.log("Error: h0 harus 1-1000 m dan dt harus 0.1-5 s.");
+        return;
+      }
+
+      const tJatuh = Math.sqrt(2 * h0 / g);
+      konsol.log("> jatuh-bebas h0=" + h0 + " dt=" + dt);
+      konsol.log("  t (s)     h (m)");
+      for (let i = 0; i * dt <= tJatuh; i++) {
+        const t = i * dt;
+        konsol.log(t.toFixed(2).padStart(7) + ketinggian(h0, t).toFixed(2).padStart(10));
+      }
+      konsol.log("Sampai di tanah pada t = " + tJatuh.toFixed(2) + " s");
+    }
+
+    document.getElementById("run").addEventListener("click", jalankan);
+    document.getElementById("clear").addEventListener("click", () => konsol.clear());
+    jalankan();
+  </script>
 </body>
 </html>
